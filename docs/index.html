@@ -1,0 +1,21 @@
+<!doctype html><html lang="tr"><head><link rel="icon" href="data:,"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tepsi analizi · Yemek AI</title><link rel="stylesheet" href="style.css"></head>
+<body><header><nav><a class="brand" href="./"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#006b57"/><path d="M7 26h26M10 23a10 10 0 0 1 20 0M20 13v-3" stroke="white" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="9" r="2" fill="#ffd572"/></svg>Yemek<span>AI</span></a>
+<ol aria-label="İşlem adımları"><li aria-current="step"><b>1</b>Tepsi</li><li ><b>2</b>Analiz</li><li ><b>3</b>Ödeme</li></ol></nav></header>
+<main class="wrap"><h1>Tepsinde ne var?</h1><p>Fotoğrafın cihazında analiz edilir. İlk kullanımda modelin yüklenmesi birkaç saniye sürebilir.</p>
+<div class="columns"><section class="card">
+<h2>Tepsi fotoğrafı</h2>
+<input type="file" id="files" accept=".jpg,.jpeg,.png" hidden>
+<button id="drop" class="drop"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="38" height="34" rx="7"/><circle cx="17" cy="18" r="4"/><path d="m6 35 10-9 7 6 9-12 11 12"/></svg><strong>Fotoğraf seç veya buraya sürükle</strong><span>JPG veya PNG · En fazla 16 MB</span></button>
+<div id="preview"></div><p id="warning" role="alert" hidden></p>
+<button id="analyze" class="btn" disabled>Analiz et →</button>
+</section>
+<section class="card example"><h2>Örnek tepsi</h2><img src="tepsi.jpg" alt="Çorba, bulgur pilavı, et sote, salata ve sütlaç içeren örnek tepsi"><button class="btn secondary" id="sample">Örnek tepsiyle dene →</button></section></div>
+<div id="loading" role="status" hidden>Yemekler tanınıyor ve fiyatlar hesaplanıyor…</div>
+</main><div id="resultPage" hidden><header><nav><a class="brand" href="./"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#006b57"/><path d="M7 26h26M10 23a10 10 0 0 1 20 0M20 13v-3" stroke="white" stroke-width="2.4" stroke-linecap="round"/><circle cx="20" cy="9" r="2" fill="#ffd572"/></svg>Yemek<span>AI</span></a>
+<ol aria-label="İşlem adımları"><li class="done"><b>✓</b>Tepsi</li><li aria-current="step"><b>2</b>Analiz</li><li ><b>3</b>Ödeme</li></ol></nav></header>
+<main class="wrap"><a class="back-link" href="./">← Yeni analiz</a><h1>Analiz sonucu</h1><p id="summary">Analiz bulunamadı. Başlamak için bir tepsi fotoğrafı seç.</p>
+<div class="columns" id="results" hidden>
+<section class="card"><div class="line title"><h2>Tepsi görünümü</h2><button id="toggle" aria-pressed="true">Orijinali göster</button></div><div id="photos"></div></section>
+<section class="card"><h2>Hesap özeti</h2><div id="list"></div><div class="line due"><span>Toplam</span><strong id="total"></strong></div>
+<p id="notice">Ödemeye geçmeden önce yemekleri kontrol et.</p><a class="btn" id="pay" href="./">Yeni fotoğraf seç →</a></section></div></main>
+</div><script src="ort.wasm.min.js"></script><script src="demo.js"></script></body></html>
