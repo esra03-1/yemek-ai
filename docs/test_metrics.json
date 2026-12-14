@@ -1,0 +1,101 @@
+{
+  "ultralytics_version": "8.4.49",
+  "split": "test",
+  "imgsz": 320,
+  "images": 218,
+  "instances": 218,
+  "overall": {
+    "precision": 0.6189090265547692,
+    "recall": 0.7012235149735583,
+    "map50": 0.7432899753846626,
+    "map50_95": 0.540146286361909
+  },
+  "speed_ms_per_image": {
+    "preprocess": 0.3023605504828968,
+    "inference": 37.889781651372665,
+    "loss": 0.0005853210979794395,
+    "postprocess": 1.5346206421765283
+  },
+  "classes": [
+    {
+      "class_id": 0,
+      "class_name": "Mercimek_Corbasi",
+      "precision": 0.6900357193230071,
+      "recall": 0.5241995913880753,
+      "map50": 0.6342215532976626,
+      "map50_95": 0.36667893456181655
+    },
+    {
+      "class_id": 1,
+      "class_name": "Tarhana_Corbasi",
+      "precision": 0.5746083456553398,
+      "recall": 0.5263157894736842,
+      "map50": 0.5381005340543644,
+      "map50_95": 0.3958495610020583
+    },
+    {
+      "class_id": 2,
+      "class_name": "Sehriye_Corbasi",
+      "precision": 0.6361531356024889,
+      "recall": 0.749692493976155,
+      "map50": 0.7528880266345706,
+      "map50_95": 0.5384314080958436
+    },
+    {
+      "class_id": 3,
+      "class_name": "Bulgur_Pilavi",
+      "precision": 0.6147494612349008,
+      "recall": 0.8518518518518519,
+      "map50": 0.8446110399747047,
+      "map50_95": 0.6959347213338563
+    },
+    {
+      "class_id": 4,
+      "class_name": "Makarna",
+      "precision": 0.3063908072618887,
+      "recall": 0.625,
+      "map50": 0.6453262324303789,
+      "map50_95": 0.5000513110437775
+    },
+    {
+      "class_id": 5,
+      "class_name": "Et_Sote",
+      "precision": 0.7091928453853694,
+      "recall": 0.3907309786013724,
+      "map50": 0.6842481288173844,
+      "map50_95": 0.4954305349580177
+    },
+    {
+      "class_id": 6,
+      "class_name": "Patlican_Kebabi",
+      "precision": 0.36041498620811224,
+      "recall": 0.9444444444444444,
+      "map50": 0.8417326848705027,
+      "map50_95": 0.5629566294446156
+    },
+    {
+      "class_id": 7,
+      "class_name": "Biber_Dolmasi",
+      "precision": 0.5248032822694747,
+      "recall": 0.72,
+      "map50": 0.6179315114564283,
+      "map50_95": 0.2776373519955164
+    },
+    {
+      "class_id": 8,
+      "class_name": "Salata",
+      "precision": 0.9206261832542585,
+      "recall": 0.84,
+      "map50": 0.9182406417112299,
+      "map50_95": 0.7344030005941771
+    },
+    {
+      "class_id": 9,
+      "class_name": "Sutlac",
+      "precision": 0.8521154993528529,
+      "recall": 0.84,
+      "map50": 0.9555994005994004,
+      "map50_95": 0.8340894105894104
+    }
+  ]
+}

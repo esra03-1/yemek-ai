@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{% if state == 'pending' %}<meta http-equiv="refresh" content="6">{% endif %}
+<title>Ödeme · Yemek AI</title>
+<link rel="stylesheet" href="/static/style.css?v=3">
+</head>
+<body>{% set step=3 %}{% include 'header.html' %}
+<div class="checkout wrap">
+<a class="back-link" href="/results">← Analiz sonuçları</a>
+<h1>Siparişini kontrol et</h1>
+<main class="columns">
+<section class="card">
+<small>Tepsi özeti</small>
+<h2>{{ items|length }} yemek</h2>
+{% for name, price, count in items %}
+<div class="line"><span>{{ name }}</span><strong>{{ price|replace('.', ',') }} TL</strong></div>
+{% endfor %}
+<div class="line due"><span>Toplam</span><strong>{{ ('%.2f'|format(amount/100))|replace('.', ',') }} TL</strong></div>
+</section>
+<section class="card">
+{% if state == 'new' and ready %}
+<small>PayTR · Test modu</small>
+<h2>İletişim bilgileri</h2>
+<p>Bir sonraki adımda PayTR test formu açılacak. Gerçek tahsilat yapılmaz.</p>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<form method="post">
+{% for field, label, kind, size in [('user_name','Ad soyad','text',60),('email','E-posta','email',100),('user_phone','Telefon','tel',20),('user_address','Adres','text',400)] %}
+<label>{{ label }}<input class="form-input" name="{{ field }}" type="{{ kind }}" maxlength="{{ size }}" required></label>
+{% endfor %}
+<button class="btn btn-success">PayTR test formunu aç →</button>
+</form>
+{% elif state == 'new' %}
+<small>Prova modu</small>
+<h2>Ödeme adımını dene</h2>
+<p>PayTR bağlantısı henüz kurulmadı. Kart bilgisi girmeden akışı deneyebilirsin. Para çekilmez.</p>
+<form method="post"><button class="btn btn-primary" name="demo" value="1">Provayı tamamla →</button></form>
+{% elif state == 'frame' %}
+<h2>PayTR test ödemesi</h2>
+<iframe title="PayTR test formu" id="paytriframe" src="https://www.paytr.com/odeme/guvenli/{{ token }}"></iframe>
+<script src="https://www.paytr.com/js/iframeResizer.min.js"></script>
+<script>iFrameResize({},'#paytriframe');</script>
+{% else %}
+{% if state == 'demo' %}<h2>Prova tamamlandı</h2><p>Gerçek ödeme yapılmadı.</p>
+{% elif state == 'success' %}<h2>Test ödemesi onaylandı</h2><p>PayTR onayı alındı. Gerçek tahsilat yapılmadı.</p>
+{% elif state == 'failed' %}<h2>Test ödemesi başarısız</h2><p>Yeni bir analiz başlatarak tekrar deneyebilirsin.</p>
+{% elif state == 'expired' %}<h2>Siparişin süresi doldu</h2><p>Fiyatları güncellemek için yeniden analiz yap.</p>
+{% else %}<h2>PayTR onayı bekleniyor</h2><p>Bu sayfa otomatik güncellenir. İşlem sürerken tekrar ödeme başlatma.</p>{% endif %}
+<a class="btn btn-primary" href="/">Ana sayfaya dön</a>
+{% endif %}
+</section>
+</main>
+</div>
+</body></html>
+

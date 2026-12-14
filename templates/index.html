@@ -1,0 +1,13 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tepsi analizi · Yemek AI</title><link rel="stylesheet" href="/static/style.css?v=3"></head>
+<body>{% set step=1 %}{% include 'header.html' %}
+<main class="wrap"><h1>Tepsinde ne var?</h1><p>Tepsinin fotoğrafını yükle, yemekleri ve toplam tutarı birlikte gör.</p>
+<div class="columns"><section class="card">
+<h2>Tepsi fotoğrafı</h2>
+<input type="file" id="files" accept=".jpg,.jpeg,.png" multiple hidden>
+<button id="drop" class="drop"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="38" height="34" rx="7"/><circle cx="17" cy="18" r="4"/><path d="m6 35 10-9 7 6 9-12 11 12"/></svg><strong>Fotoğraf seç veya buraya sürükle</strong><span>JPG veya PNG · Toplam en fazla 16 MB</span></button>
+<div id="preview"></div><p id="warning" role="alert" hidden></p>
+<button id="analyze" class="btn" disabled>Analiz et →</button>
+</section>
+<section class="card example"><h2>Örnek tepsi</h2><img src="/example.jpg" alt="Çorba, bulgur pilavı, et sote, salata ve sütlaç içeren örnek tepsi"><button class="btn secondary" id="sample">Örnek tepsiyle dene →</button></section></div>
+<div id="loading" role="status" hidden>Yemekler tanınıyor ve fiyatlar hesaplanıyor…</div>
+</main><script src="/static/script.js?v=3"></script></body></html>

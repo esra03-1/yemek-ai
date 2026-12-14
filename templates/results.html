@@ -1,0 +1,8 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Analiz sonucu · Yemek AI</title><link rel="stylesheet" href="/static/style.css?v=3"></head>
+<body>{% set step=2 %}{% include 'header.html' %}
+<main class="wrap"><a class="back-link" href="/">← Yeni analiz</a><h1>Analiz sonucu</h1><p id="summary">Analiz bulunamadı. Başlamak için bir tepsi fotoğrafı seç.</p>
+<div class="columns" id="results" hidden>
+<section class="card"><div class="line title"><h2>Tepsi görünümü</h2><button id="toggle" aria-pressed="true">Orijinali göster</button></div><div id="photos"></div></section>
+<section class="card"><h2>Hesap özeti</h2><div id="list"></div><div class="line due"><span>Toplam</span><strong id="total"></strong></div>
+<p id="notice">Ödemeye geçmeden önce yemekleri kontrol et.</p><a class="btn" id="pay" href="/">Yeni fotoğraf seç →</a></section></div></main>
+<script src="/static/results.js?v=3"></script></body></html>
