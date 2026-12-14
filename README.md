@@ -1,5 +1,9 @@
 # Yemek AI · Tepsi fotoğrafından yemek tanıma ve fiyatlandırma
 
+[![Canlı demoyu aç](https://img.shields.io/badge/Canl%C4%B1_demoyu_a%C3%A7-006B57?style=for-the-badge)](https://esra03-1.github.io/yemek-ai/)
+
+[**Yemek AI’ı tarayıcıda dene →**](https://esra03-1.github.io/yemek-ai/) Kurulum gerekmiyor. **Örnek tepsiyle dene** düğmesine bas veya kendi fotoğrafını seç. İlk analizde yaklaşık 24 MB model ve çalışma dosyası indirilir. Fotoğraf cihazında işlenir. Ödeme adımı provadır ve para çekilmez.
+
 Yemek AI, yemekhane ve self servis restoranlarda kasadaki görevlinin tepsiyi tek tek fiyatlandırmasını kolaylaştıran bir web uygulamasıdır. **YOLOv8n** fotoğraftaki yemekleri bulur. Uygulama her yemeği menü fiyatıyla eşleştirir ve görevlinin kontrol edebileceği bir hesap özeti oluşturur.
 
 Aşağıdaki örnekte model tek fotoğrafta beş yemek buldu. Bulgur pilavı, et sote, mercimek çorbası, salata ve sütlaç için örnek menüdeki fiyatlar toplam **455 TL** tuttu.
@@ -11,8 +15,8 @@ Aşağıdaki örnekte model tek fotoğrafta beş yemek buldu. Bulgur pilavı, et
 ## Demo nasıl çalışır?
 
 1. **Tepsiyi seç.** JPG veya PNG fotoğrafı yükle ya da **Örnek tepsiyle dene** düğmesine bas. Hazır örnek, veri setindeki yemek fotoğraflarından oluşturulmuş bir kolajdır.
-2. **Tahminleri kontrol et.** Flask, görüntüyü modele iletir. Model her yemek için konum, sınıf ve güven puanı üretir. **Orijinali göster** düğmesiyle kutuları gizleyip tahminleri fotoğrafla karşılaştırabilirsin.
-3. **Hesabı incele.** Uygulama her tespiti bir porsiyon sayar ve SQLite menüsündeki birim fiyatları toplar. Tüm fotoğraflar fiyatlandırılabildiğinde ödeme adımı açılır.
+2. **Tahminleri kontrol et.** Canlı demoda model tarayıcıda, yerel sürümde Flask sunucusunda çalışır. Model her yemek için konum, sınıf ve güven puanı üretir. **Orijinali göster** düğmesiyle kutuları gizleyip tahminleri fotoğrafla karşılaştırabilirsin.
+3. **Hesabı incele.** Uygulama her tespiti bir porsiyon sayar ve örnek menüdeki birim fiyatları toplar. Tüm fotoğraflar fiyatlandırılabildiğinde ödeme adımı açılır.
 
 | Fotoğraf seçimi | Sipariş kontrolü |
 | --- | --- |
@@ -20,7 +24,7 @@ Aşağıdaki örnekte model tek fotoğrafta beş yemek buldu. Bulgur pilavı, et
 
 ## Kurulum
 
-**Kurulum yapmadan incelemek için** [örnek analiz ekranını görüntüle](docs/screenshots/analiz.png). Etkileşimli demo için aşağıdaki adımlarla yerel sunucuyu başlat.
+Tarayıcıdaki [canlı demo](https://esra03-1.github.io/yemek-ai/) YOLOv8n modelinin ONNX sürümünü ve sabit örnek fiyatları kullanır. Flask, SQLite ve PayTR test akışını kendi bilgisayarında çalıştırmak için aşağıdaki adımları izle.
 
 Python 3.13 ile Windows üzerinde test edildi. [Eğitilmiş model](model/best.pt) ve [örnek tepsi](test_images/generated_tabldot_test.jpg) projeye dahildir. Demoyu çalıştırmak için eğitim verilerini indirmen gerekmez.
 
@@ -33,7 +37,7 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m flask --app webapp run --host 127.0.0.1 --port 5056
 ```
 
-PowerShell penceresini açık tut. Terminalde `Running on http://127.0.0.1:5056` yazdığında aynı bilgisayarda [yerel uygulamayı aç](http://127.0.0.1:5056/) ve **Örnek tepsiyle dene** seçeneğine tıkla. Bu adres yalnızca uygulama kendi bilgisayarında çalışırken açılır.
+PowerShell penceresini açık tut. Terminalde `Running on http://127.0.0.1:5056` yazdığında aynı bilgisayarda tarayıcının adres çubuğuna `http://127.0.0.1:5056/` yaz ve **Örnek tepsiyle dene** seçeneğine tıkla. Bu adres yalnızca uygulama kendi bilgisayarında çalışırken açılır.
 
 Sonraki açılışlarda yalnızca son komutu çalıştırman yeterlidir. [database.py](database.py) her çalıştığında menü fiyatlarını örnek değerlere sıfırlar.
 
