@@ -20,6 +20,8 @@ Aşağıdaki örnekte model tek fotoğrafta beş yemek buldu. Bulgur pilavı, et
 
 ## Kurulum
 
+**Kurulum yapmadan incelemek için** [örnek analiz ekranını görüntüle](docs/screenshots/analiz.png). Etkileşimli demo için aşağıdaki adımlarla yerel sunucuyu başlat.
+
 Python 3.13 ile Windows üzerinde test edildi. [Eğitilmiş model](model/best.pt) ve [örnek tepsi](test_images/generated_tabldot_test.jpg) projeye dahildir. Demoyu çalıştırmak için eğitim verilerini indirmen gerekmez.
 
 Proje klasöründe PowerShell aç ve ilk kurulumda şu komutları çalıştır.
@@ -28,10 +30,12 @@ Proje klasöründe PowerShell aç ve ilk kurulumda şu komutları çalıştır.
 py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe database.py
-.\.venv\Scripts\python.exe webapp.py
+.\.venv\Scripts\python.exe -m flask --app webapp run --host 127.0.0.1 --port 5056
 ```
 
-Tarayıcıda [yerel uygulamayı aç](http://127.0.0.1:5000/) ve **Örnek tepsiyle dene** seçeneğine tıkla. Sonraki açılışlarda yalnızca son komut yeterlidir. [database.py](database.py) her çalıştığında menü fiyatlarını örnek değerlere sıfırlar.
+PowerShell penceresini açık tut. Terminalde `Running on http://127.0.0.1:5056` yazdığında aynı bilgisayarda [yerel uygulamayı aç](http://127.0.0.1:5056/) ve **Örnek tepsiyle dene** seçeneğine tıkla. Bu adres yalnızca uygulama kendi bilgisayarında çalışırken açılır.
+
+Sonraki açılışlarda yalnızca son komutu çalıştırman yeterlidir. [database.py](database.py) her çalıştığında menü fiyatlarını örnek değerlere sıfırlar.
 
 ## Veri seti
 
